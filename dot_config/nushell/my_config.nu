@@ -47,7 +47,7 @@ export def main [] {
             env_change: {
                 PWD: [
                     {||
-                        if $env.__has_direnv {
+                        if ($env.__has_direnv? | default false) {
                             try { direnv export json | from json | default {} | load-env }
                         }
                     }

@@ -63,9 +63,10 @@ $env.PATH = (
     $env.PATH
     | split row (char esep)
     | prepend (
-        open ($env.XDG_CONFIG_HOME | path join "path.env")
-        | from csv --noheaders --trim all
-        | get "column0"
+        open --raw ($env.XDG_CONFIG_HOME | path join "path.env")
+        | lines
+        | str trim
+        | where {|path| $path != "" }
         | path expand --no-symlink
     )
 )
