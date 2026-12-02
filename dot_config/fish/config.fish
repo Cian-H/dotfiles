@@ -56,10 +56,6 @@ if status is-interactive
         navi widget fish | source
     end
 
-    if type -q direnv
-        direnv hook fish | source
-    end
-
     if type -q rbw
         rbw gen-completions fish | source
     end

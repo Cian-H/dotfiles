@@ -124,11 +124,6 @@ if command -v navi >/dev/null 2>&1; then
     eval "$(navi widget bash)"
 fi
 
-# Direnv
-if command -v direnv >/dev/null 2>&1; then
-    eval "$(direnv hook bash)"
-fi
-
 # Rbw (Bitwarden)
 if command -v rbw >/dev/null 2>&1; then
     eval "$(rbw gen-completions bash)"

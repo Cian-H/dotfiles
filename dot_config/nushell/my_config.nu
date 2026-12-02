@@ -44,15 +44,6 @@ export def main [] {
         }
         render_right_prompt_on_last_line: true
         hooks: {
-            env_change: {
-                PWD: [
-                    {||
-                        if ($env.__has_direnv? | default false) {
-                            try { direnv export json | from json | default {} | load-env }
-                        }
-                    }
-                ]
-            }
             command_not_found: {|cmd_name|
                 try {
                     let pkgs = (

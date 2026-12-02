@@ -71,5 +71,3 @@ $env.PATH = (
     )
 )
 
-# Cache tool availability so hooks don't call `which` on every cd
-$env.__has_direnv = (not (which direnv | is-empty))
