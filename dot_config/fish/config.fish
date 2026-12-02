@@ -52,6 +52,10 @@ if status is-interactive
         bind "?" _atuin_ai_question_mark
     end
 
+    if type -q navi
+        navi widget fish | source
+    end
+
     if type -q direnv
         direnv hook fish | source
     end

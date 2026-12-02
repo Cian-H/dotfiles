@@ -158,6 +158,11 @@ if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
 
+# Navi (interactive cheatsheet widget)
+if command -v navi >/dev/null 2>&1; then
+    eval "$(navi widget zsh)"
+fi
+
 # Direnv
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"

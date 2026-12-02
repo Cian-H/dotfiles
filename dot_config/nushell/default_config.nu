@@ -378,7 +378,7 @@ export def main [] {
             }
             {
                 name: redo_change
-                modifier: control
+                modifier: control_shift
                 keycode: char_g
                 mode: emacs
                 event: {edit: redo}
