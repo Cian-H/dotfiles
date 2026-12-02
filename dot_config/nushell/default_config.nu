@@ -71,7 +71,7 @@ export def main [] {
             }
             {
                 name: history_menu
-                modifier: control
+                modifier: control_shift
                 keycode: char_r
                 mode: [emacs, vi_insert, vi_normal]
                 event: { send: menu name: history_menu }

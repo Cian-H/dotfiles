@@ -5,8 +5,3 @@ use init.nu *
 $env.config = (
     $env.config | merge (default_config) | merge (theme) | merge (my_config)
 )
-# Initialise the plugins
-source nu_scripts.nu
-# Finally, initialise the completion plugins
-source integrations/atuin.nu
-source integrations/rbw.nu

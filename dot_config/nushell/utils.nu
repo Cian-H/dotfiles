@@ -1,26 +1,6 @@
-export def 'exists' [ app ] {
-    not (which $app | is-empty)
-}
-
-export def 'sysfetch' [] {
-    if (exists fastfetch) {
-        if (("kitty" in $env.TERM) or ("ghostty" in $env.TERM)) and ($"($env.HOME)/.config/fastfetch/kitty.jsonc" | path exists) {
-            fastfetch --config $"($env.HOME)/.config/fastfetch/kitty.jsonc"
-        } else {
-            fastfetch
-        }
-    } else if (exists neofetch) {
-        print "Why are you still using neofetch? It's deprecated!"
-        neofetch
-    } else if (exists screenfetch) {
-        screenfetch
-    } else if (exists archey) {
-        archey
-    } else if (exists lsb_release) {
-        lsb_release -a
-    } else if (exists uname) {
-        uname
-    }
+# Load a dotenv file into the current Nushell environment.
+export def --env load-dotenv [file: path = ".env"] {
+    open $file | load-env
 }
 
 export def 'register-plugins' [] {
@@ -59,6 +39,3 @@ export def 'start-lab-session' [
     pueue rm $task_id
 }
 
-export def in-devenv? [] {
-    "DEVENV_RUNTIME" in $env
-}

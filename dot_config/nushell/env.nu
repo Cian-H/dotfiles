@@ -1,7 +1,5 @@
 # Nushell Environment Config File
 
-# Attache starship to the shell
-source integrations/starship.nu
 use prompt.nu *
 $env.PROMPT_INDICATOR_VI_INSERT = {|| ": " }
 $env.PROMPT_INDICATOR_VI_NORMAL = {|| "> " }

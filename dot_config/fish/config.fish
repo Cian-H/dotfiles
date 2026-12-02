@@ -25,17 +25,4 @@ if status is-interactive
         rbw gen-completions fish | source
     end
 
-    # --- Hooks ---
-
-    # Auto-run onefetch when entering a git repo
-    # This function registers an event handler on the variable PWD
-    function __run_onefetch_on_dir_change --on-variable PWD
-        if test -d .git
-            onefetch --nerd-fonts
-        end
-    end
-    __run_onefetch_on_dir_change
-
-    # Startup fetch
-    sysfetch
 end

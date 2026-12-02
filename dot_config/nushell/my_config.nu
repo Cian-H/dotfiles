@@ -35,20 +35,17 @@ export def main [] {
                 completer: $carapace_completer
             }
         }
+        status_line: {
+            enable: true
+            errors: true
+            signature: true
+            type: true
+            preview: true
+        }
         render_right_prompt_on_last_line: true
         hooks: {
             env_change: {
                 PWD: [
-                    {|before, after| # This hook runs onefetch when entering a new git repository
-                        if (not (in-devenv?)) and (is-terminal --stdout) and ($after | path join ".git" | path exists) {
-                            let repo_root = (^git -C $after rev-parse --show-toplevel | str trim)
-                            let last_repo = ($env | default "" __last_onefetch_repo | get __last_onefetch_repo)
-                            if $repo_root != $last_repo {
-                                try { ^timeout 2.5 onefetch --nerd-fonts | print }
-                                $env.__last_onefetch_repo = $repo_root
-                            }
-                        }
-                    },
                     {||
                         if $env.__has_direnv {
                             try { direnv export json | from json | default {} | load-env }
