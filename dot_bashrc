@@ -98,28 +98,6 @@ alias gnu-bash='/run/current-system/sw/bin/bash'
 alias nix-bash='nix-shell --command bash'
 alias lg='lazygit'
 
-sysfetch() {
-    if command -v fastfetch >/dev/null 2>&1; then
-        if { [[ "$TERM" == *"kitty"* ]] || [[ "$TERM" == *"ghostty"* ]]; } \
-           && [ -f "$HOME/.config/fastfetch/kitty.jsonc" ]; then
-            fastfetch --config "$HOME/.config/fastfetch/kitty.jsonc"
-        else
-            fastfetch
-        fi
-    elif command -v neofetch >/dev/null 2>&1; then
-        echo "Why are you still using neofetch? It's deprecated!"
-        neofetch
-    elif command -v screenfetch >/dev/null 2>&1; then
-        screenfetch
-    elif command -v archey >/dev/null 2>&1; then
-        archey
-    elif command -v lsb_release >/dev/null 2>&1; then
-        lsb_release -a
-    elif command -v uname >/dev/null 2>&1; then
-        uname
-    fi
-}
-
 # --- Plugin Initializations ---
 # Starship
 if command -v starship >/dev/null 2>&1; then

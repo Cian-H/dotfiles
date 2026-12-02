@@ -105,29 +105,6 @@ alias gnu-bash='/run/current-system/sw/bin/bash'
 alias nix-zsh='nix-shell --command zsh'
 alias lg='lazygit'
 
-# --- Functions ---
-sysfetch() {
-    if command -v fastfetch >/dev/null 2>&1; then
-        if { [[ "$TERM" == *"kitty"* ]] || [[ "$TERM" == *"ghostty"* ]]; } \
-           && [ -f "$HOME/.config/fastfetch/kitty.jsonc" ]; then
-            fastfetch --config "$HOME/.config/fastfetch/kitty.jsonc"
-        else
-            fastfetch
-        fi
-    elif command -v neofetch >/dev/null 2>&1; then
-        echo "Why are you still using neofetch? It's deprecated!"
-        neofetch
-    elif command -v screenfetch >/dev/null 2>&1; then
-        screenfetch
-    elif command -v archey >/dev/null 2>&1; then
-        archey
-    elif command -v lsb_release >/dev/null 2>&1; then
-        lsb_release -a
-    elif command -v uname >/dev/null 2>&1; then
-        uname
-    fi
-}
-
 # --- Simple, Self-Bootstrapping Syntax Highlighting ---
 ZSH_SH_DIR="$HOME/.local/share/zsh-syntax-highlighting"
 if [ ! -d "$ZSH_SH_DIR" ]; then
