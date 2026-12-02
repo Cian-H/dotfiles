@@ -8,6 +8,7 @@ export MAKEFLAGS="-j$(($(nproc) + 1))"
 export JULIA_NUM_THREADS="$(nproc)"
 export YAOURT_COLORS="nb=1:pkg=1:ver=1;32:lver=1;45:installed=1;42:grp=1;34:od=1;41;5:votes=1;44:dsc=0:other=1;35"
 export XDG_CONFIG_HOME="$HOME/.config"
+export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 export PASSWORD_STORE_DIR="$HOME/.cache/password-store"
 export GLAMOUR_STYLE="$XDG_CONFIG_HOME/glamour/tokyo_night.json"
 
@@ -50,6 +51,11 @@ bindkey -v
 # Initialize Completion System
 autoload -Uz compinit
 compinit
+
+# Carapace (Completions)
+if command -v carapace >/dev/null 2>&1; then
+    source <(carapace _carapace zsh)
+fi
 
 # --- Aliases ---
 # Modern Unix Replacements
@@ -97,15 +103,9 @@ alias vi='nvim'
 alias raw-bash='/run/current-system/sw/bin/bash'
 alias gnu-bash='/run/current-system/sw/bin/bash'
 alias nix-zsh='nix-shell --command zsh'
+alias lg='lazygit'
 
 # --- Functions ---
-
-function chpwd() {
-    if [ -d .git ] && command -v onefetch >/dev/null 2>&1; then
-        onefetch --nerd-fonts
-    fi
-}
-
 sysfetch() {
     if command -v fastfetch >/dev/null 2>&1; then
         if { [[ "$TERM" == *"kitty"* ]] || [[ "$TERM" == *"ghostty"* ]]; } \
@@ -153,6 +153,11 @@ if command -v atuin >/dev/null 2>&1; then
     eval "$(atuin init zsh --disable-up-arrow)"
 fi
 
+# Zoxide (Directory Navigation)
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
 # Direnv
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
@@ -162,5 +167,3 @@ fi
 if command -v rbw >/dev/null 2>&1; then
     eval "$(rbw gen-completions zsh)"
 fi
-
-sysfetch

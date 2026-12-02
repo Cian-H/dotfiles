@@ -34,6 +34,7 @@ if status is-interactive
     alias vi nvim
     alias raw-bash "/run/current-system/sw/bin/bash"
     alias gnu-bash "/run/current-system/sw/bin/bash"
+    alias lg lazygit
     alias nix-fish "nix-shell --command fish"
 
     abbr --add .. cd ..
